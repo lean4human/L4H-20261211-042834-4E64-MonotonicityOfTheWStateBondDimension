@@ -24,6 +24,30 @@
           "value": "这个问题考察增加一个量子比特是否会降低周期边界条件下格点无关的精确表示所需的最小键维数。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one is included, with scalar matrices zero and one giving a normalized representation. The dimension cannot be zero, and the non-strict comparison includes ties.",
+        "correspondence": {
+          "conclusion": "The minimum at each positive order is at most the minimum at its successor, including the possibility of equality.",
+          "correspondence": "The larger-order minimum can be used as the candidate bound. Conversely, when the minima are ordered, the smaller-order minimum is a qualifying witness for any feasible bound at the larger order.",
+          "definitions": "Section Two, Definitions Two through Five supply the common pair of complex matrices, the ordered trace, the normalized weight-one amplitudes and the minimum feasible dimension.",
+          "hypotheses": "The order and candidate dimension are positive. The same two unrestricted complex matrices work at all sites within an order, and all binary words satisfy the trace condition.",
+          "reviewer": "site-review-XVdVNUJvMTuOFsehISCGk4z7GSkMNzhdssOwEtEuQdM",
+          "scope": "The target is the original W-state question in Problem Six. Problem Four asks for a universal formula and explicitly asks separately about the minimum at order six. Problem Five asks about improving the asymptotic upper estimate.",
+          "source_statement": "Section Four, Problem Six on page seventeen asks whether the least bond dimension of the W-state is monotonically nondecreasing. Its preceding paragraph gives the adjacent-order inequality."
+        },
+        "dependencies": "The source definitions and existence give the equivalence by well-ordering. The Lean file imports Mathlib for finite indices, complex matrices, trace and the real square root.",
+        "domains": "Orders and dimensions are positive natural numbers, words have binary letters, matrix entries are arbitrary complex numbers, and products follow the finite site order.",
+        "evidence": {
+          "audit_sha256": "23f557db49d50159b76181cde59b6eea68959487128fe0f49e84b7bcdc39d76e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3bd61502418e97a06f571f0abb45765272daf7f03ad643120016e8dc2a227090"
+        },
+        "nonvacuity": "Definition Five establishes existence of representations for translation-invariant states. Theorem One and Proposition One also supply feasible dimensions and normalization for W-states. Positive feasible dimensions have an attained minimum.",
+        "preparer": "site-publication-7eb1f674469fe889e03f42eb0fc8f7e3e3e7c92c",
+        "reviewer": "site-review-XVdVNUJvMTuOFsehISCGk4z7GSkMNzhdssOwEtEuQdM",
+        "source_sha256": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475",
+        "target_digest": "58f020bb61b8afa4d47307da419706adb00ec00a0e7696cd353a87fe09b331a0"
+      },
       "source": {
         "authors": [
           "Petr Klimov",
@@ -36,7 +60,7 @@
         "revision": "7eb1f674469fe889e03f42eb0fc8f7e3e3e7c92c",
         "sha256": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58f020bb61b8afa4d47307da419706adb00ec00a0e7696cd353a87fe09b331a0"
     }
   }
