@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042834-4E64-MonotonicityOfTheWStateBondDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $d(n)$ be the least positive integer $d$ for which there exist two complex $d\\times d$ matrices $A_0$ and $A_1$ that give a translation-invariant matrix product representation of the normalized $n$-qubit W-state with periodic boundary conditions. That is, for every binary word $(i_1,\\ldots,i_n)\\in\\{0,1\\}^n$, the matrices satisfy\n\n$$\n\\operatorname{Tr}(A_{i_1}\\cdots A_{i_n})=\n\\begin{cases}\n\\frac{1}{\\sqrt{n}}, & \\sum_{j=1}^{n} i_j=1,\\\\\n0, & \\sum_{j=1}^{n} i_j\\ne 1.\n\\end{cases}\n$$\n\nIs $d(n)\\le d(n+1)$ for every positive integer $n$?",
+          "title": "Is the minimum bond dimension of the W-state nondecreasing?",
+          "value": "The question asks whether adding one qubit can lower the least bond dimension of an exact site-independent representation with periodic boundary conditions."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $d(n)$ 为使归一化的 $n$ 量子比特 W 态具有周期边界条件下的平移不变矩阵乘积表示的最小正整数键维数。键维数为 $d$ 的这种表示要求存在两个复 $d\\times d$ 矩阵 $A_0$ 和 $A_1$，使得对每个二进制字 $(i_1,\\ldots,i_n)\\in\\{0,1\\}^n$ 都有\n\n$$\n\\operatorname{Tr}(A_{i_1}\\cdots A_{i_n})=\n\\begin{cases}\n\\frac{1}{\\sqrt{n}}, & \\sum_{j=1}^{n} i_j=1,\\\\\n0, & \\sum_{j=1}^{n} i_j\\ne 1.\n\\end{cases}\n$$\n\n是否对每个正整数 $n$ 都有 $d(n)\\le d(n+1)$？",
+          "title": "W 态的最小键维数是否单调不减？",
+          "value": "这个问题考察增加一个量子比特是否会降低周期边界条件下格点无关的精确表示所需的最小键维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Klimov",
+          "Richik Sengupta",
+          "Jacob Biamonte"
+        ],
+        "locator": "Section Four, Problem Six and the preceding paragraph, page seventeen. See also the concluding discussion on page eighteen.",
+        "path": "README.md",
+        "prior_credit": "Klimov, Sengupta and Biamonte posed the monotonicity question and gave the definitions of the normalized W-state and its minimum bond dimension used here.",
+        "revision": "7eb1f674469fe889e03f42eb0fc8f7e3e3e7c92c",
+        "sha256": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475"
+      },
+      "state": "preparing",
+      "target_digest": "58f020bb61b8afa4d47307da419706adb00ec00a0e7696cd353a87fe09b331a0"
+    }
+  }
 }
