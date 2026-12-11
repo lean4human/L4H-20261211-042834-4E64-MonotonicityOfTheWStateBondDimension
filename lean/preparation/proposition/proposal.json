@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "At each $n$, the same two matrices are used at all sites, and their entries are arbitrary complex numbers. The factors in the trace are taken in the order of the word.",
+      "id": "site-independent-complex-matrices",
+      "lean_fragment": "    ∃ A : Fin 2 → Matrix (Fin d) (Fin d) ℂ,\n      ∀ w : Fin n → Fin 2,\n        Matrix.trace (List.ofFn fun i => A (w i)).prod =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every binary word $(i_1,\\ldots,i_n)\\in\\{0,1\\}^n$, the matrices satisfy\n\n$$\n\\operatorname{Tr}(A_{i_1}\\cdots A_{i_n})=\n\\begin{cases}\n\\frac{1}{\\sqrt{n}}, & \\sum_{j=1}^{n} i_j=1,\\\\\n0, & \\sum_{j=1}^{n} i_j\\ne 1.\n\\end{cases}\n$$",
+      "id": "all-binary-word-amplitudes",
+      "lean_fragment": "      ∀ w : Fin n → Fin 2,\n        Matrix.trace (List.ofFn fun i => A (w i)).prod =\n          if Finset.sum Finset.univ (fun i : Fin n => (w i).val) = 1\n          then ((1 / Real.sqrt (n : ℝ) : ℝ) : ℂ)\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $d(n)$ be the least positive integer $d$ for which there exist two complex $d\\times d$ matrices $A_0$ and $A_1$ that give a translation-invariant matrix product representation of the normalized $n$-qubit W-state with periodic boundary conditions.",
+      "id": "minimum-positive-bond-dimension",
+      "lean_fragment": "    ∀ d : ℕ, 0 < d → hasRepresentation (n + 1) d →\n      ∃ e : ℕ, 0 < e ∧ e ≤ d ∧ hasRepresentation n e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $d(n)\\le d(n+1)$ for every positive integer $n$?",
+      "id": "monotonicity-at-adjacent-positive-orders",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n →\n    ∀ d : ℕ, 0 < d → hasRepresentation (n + 1) d →\n      ∃ e : ℕ, 0 < e ∧ e ≤ d ∧ hasRepresentation n e",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7eb1f674469fe889e03f42eb0fc8f7e3e3e7c92c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target compares feasible positive dimensions at successive orders and requires a dimension at the smaller order that is at most the feasible one at the larger order. Existence of both minima makes this equivalent to the original monotonicity question.",
+      "credit": "Petr Klimov, Richik Sengupta and Jacob Biamonte formulated the question as Problem Six of Section Four of their 2023 preprint and gave the representation and minimum in Section Two.",
+      "motivation": "The question asks whether adding a qubit can lower the least bond dimension for an exact translation-invariant matrix product representation of the normalized W-state with periodic boundary conditions.",
+      "statement": "For each positive integer $n$, let $d(n)$ be the least positive integer $d$ for which there exist two complex $d\\times d$ matrices $A_0$ and $A_1$ that give a translation-invariant matrix product representation of the normalized $n$-qubit W-state with periodic boundary conditions. That is, for every binary word $(i_1,\\ldots,i_n)\\in\\{0,1\\}^n$, the matrices satisfy\n\n$$\n\\operatorname{Tr}(A_{i_1}\\cdots A_{i_n})=\n\\begin{cases}\n\\frac{1}{\\sqrt{n}}, & \\sum_{j=1}^{n} i_j=1,\\\\\n0, & \\sum_{j=1}^{n} i_j\\ne 1.\n\\end{cases}\n$$\n\nIs $d(n)\\le d(n+1)$ for every positive integer $n$?",
+      "title": "Is the minimum bond dimension of the W-state nondecreasing?"
+    },
+    "zh": {
+      "contribution": "Lean 目标比较相邻阶数的可行正键维数。每给出较大阶数的一个可行维数，就要求较小阶数有一个不超过它的可行维数。两阶的最小值均能达到，因此该表述与原单调性问题等价。",
+      "credit": "Petr Klimov、Richik Sengupta 与 Jacob Biamonte 在二〇二三年预印本第二版第四节第六题中提出这一问题，并在第二节给出矩阵乘积表示及其最小键维数的定义。",
+      "motivation": "这道题考察增加一个量子比特是否会降低归一化 W 态在周期边界条件下实现精确平移不变矩阵乘积表示所需的最小键维数。",
+      "statement": "对每个正整数 $n$，令 $d(n)$ 为使归一化的 $n$ 量子比特 W 态具有周期边界条件下的平移不变矩阵乘积表示的最小正整数键维数。键维数为 $d$ 的这种表示要求存在两个复 $d\\times d$ 矩阵 $A_0$ 和 $A_1$，使得对每个二进制字 $(i_1,\\ldots,i_n)\\in\\{0,1\\}^n$ 都有\n\n$$\n\\operatorname{Tr}(A_{i_1}\\cdots A_{i_n})=\n\\begin{cases}\n\\frac{1}{\\sqrt{n}}, & \\sum_{j=1}^{n} i_j=1,\\\\\n0, & \\sum_{j=1}^{n} i_j\\ne 1.\n\\end{cases}\n$$\n\n是否对每个正整数 $n$ 都有 $d(n)\\le d(n+1)$？",
+      "title": "W 态的最小键维数是否单调不减？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042834-4E64-MonotonicityOfTheWStateBondDimension",
+  "review_scope": {
+    "boundary_cases": "Order one is included, with scalar matrices zero and one giving a normalized representation. The dimension cannot be zero, and the non-strict comparison includes ties.",
+    "correspondence": {
+      "conclusion": "The minimum at each positive order is at most the minimum at its successor, including the possibility of equality.",
+      "correspondence": "The larger-order minimum can be used as the candidate bound. Conversely, when the minima are ordered, the smaller-order minimum is a qualifying witness for any feasible bound at the larger order.",
+      "definitions": "Section Two, Definitions Two through Five supply the common pair of complex matrices, the ordered trace, the normalized weight-one amplitudes and the minimum feasible dimension.",
+      "hypotheses": "The order and candidate dimension are positive. The same two unrestricted complex matrices work at all sites within an order, and all binary words satisfy the trace condition.",
+      "reviewer": "site-review-XVdVNUJvMTuOFsehISCGk4z7GSkMNzhdssOwEtEuQdM",
+      "scope": "The target is the original W-state question in Problem Six. Problem Four asks for a universal formula and explicitly asks separately about the minimum at order six. Problem Five asks about improving the asymptotic upper estimate.",
+      "source_statement": "Section Four, Problem Six on page seventeen asks whether the least bond dimension of the W-state is monotonically nondecreasing. Its preceding paragraph gives the adjacent-order inequality."
+    },
+    "dependencies": "The source definitions and existence give the equivalence by well-ordering. The Lean file imports Mathlib for finite indices, complex matrices, trace and the real square root.",
+    "domains": "Orders and dimensions are positive natural numbers, words have binary letters, matrix entries are arbitrary complex numbers, and products follow the finite site order.",
+    "nonvacuity": "Definition Five establishes existence of representations for translation-invariant states. Theorem One and Proposition One also supply feasible dimensions and normalization for W-states. Positive feasible dimensions have an attained minimum.",
+    "preparer": "site-publication-7eb1f674469fe889e03f42eb0fc8f7e3e3e7c92c",
+    "reviewer": "site-review-XVdVNUJvMTuOFsehISCGk4z7GSkMNzhdssOwEtEuQdM",
+    "source_sha256": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475",
+    "target_digest": "58f020bb61b8afa4d47307da419706adb00ec00a0e7696cd353a87fe09b331a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Klimov",
+      "Richik Sengupta",
+      "Jacob Biamonte"
+    ],
+    "locator": "Section Four, Problem Six and the preceding paragraph, page seventeen. See also the concluding discussion on page eighteen.",
+    "path": "README.md",
+    "prior_credit": "Klimov, Sengupta and Biamonte posed the monotonicity question and gave the definitions of the normalized W-state and its minimum bond dimension used here.",
+    "revision": "7eb1f674469fe889e03f42eb0fc8f7e3e3e7c92c",
+    "sha256": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475"
+  },
+  "source_digest": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475",
+  "sources": {
+    "README.md": {
+      "sha256": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasRepresentation (n d : ℕ) : Prop :=\n    ∃ A : Fin 2 → Matrix (Fin d) (Fin d) ℂ,\n      ∀ w : Fin n → Fin 2,\n        Matrix.trace (List.ofFn fun i => A (w i)).prod =\n          if Finset.sum Finset.univ (fun i : Fin n => (w i).val) = 1\n          then ((1 / Real.sqrt (n : ℝ) : ℝ) : ℂ)\n          else 0\n  ∀ n : ℕ, 0 < n →\n    ∀ d : ℕ, 0 < d → hasRepresentation (n + 1) d →\n      ∃ e : ℕ, 0 < e ∧ e ≤ d ∧ hasRepresentation n e\n",
+    "state": "preparing",
+    "target_digest": "58f020bb61b8afa4d47307da419706adb00ec00a0e7696cd353a87fe09b331a0"
+  },
+  "target_id": "proposition"
+}

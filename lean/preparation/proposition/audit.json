@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For order one the list product contains just the matrix for the sole letter. Dimension one gives two scalar matrices and is eligible.",
+      "clause": "site-independent-complex-matrices",
+      "conclusion": "The ordered list product selects the matrix for each letter at its site, and its trace implements the periodic contraction in Definition Two.",
+      "definitions": "The two indices of the matrix type each range over the chosen dimension, its entries are complex, and the two possible letters index the pair.",
+      "dependencies": "The matrix type, finite index function, ordered list product and trace use Mathlib. Equation Five gives the source trace convention.",
+      "hypotheses": "The enclosing proposition uses positive orders and positive dimensions. The complex entries and the matrix pair are unrestricted within those types.",
+      "nonvacuity": "At order one the scalar matrices zero and one give a representation. Definition Five supplies existence for translation-invariant states at all positive orders.",
+      "quantifiers": "For each order and each candidate dimension, one pair of matrices is chosen before the universal quantifier over words and is reused for every site.",
+      "scope_and_credit": "Klimov, Sengupta and Biamonte specify this site-independent complex-matrix representation in Section Two, Definition Two on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word has zero trace. Words with two or more ones also have zero trace. Order one has both the zero word and the weight-one word.",
+      "clause": "all-binary-word-amplitudes",
+      "conclusion": "A word with exactly one one has trace equal to the reciprocal square root of the order. Every other word has trace zero.",
+      "definitions": "Summing the natural values of the two letters over all sites counts ones. The real reciprocal square root is embedded in the complex numbers.",
+      "dependencies": "Definitions Three and Four and Equations Seven and Eight give the normalized coefficients. Proposition One allows the same dimension when normalizing a nonzero rescaling.",
+      "hypotheses": "The same pair is used in each product and the order is positive, placing the real square root in the domain where its reciprocal is defined.",
+      "nonvacuity": "At every positive order at least one binary word has weight one, and its required amplitude is nonzero. Both branches apply already at order one.",
+      "quantifiers": "The trace equality is required for every function from the ordered site indices to the two possible letters, so every binary word is included.",
+      "scope_and_credit": "The amplitude constraint is the normalized W-state in the original authors’ Section Two on page five. Their unnormalized convention is described separately in Remark One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the input dimension and the existential dimension are positive. Equality of the minima is allowed, including when adjacent orders admit the same least dimension.",
+      "clause": "minimum-positive-bond-dimension",
+      "conclusion": "The least larger-order dimension is a feasible choice for the bound. Conversely, the smaller-order minimum witnesses the existential bound against every feasible larger-order dimension when the minima are ordered.",
+      "definitions": "Definition Five takes the least dimension admitting a periodic, site-independent representation. Positive feasible natural dimensions therefore have an attained minimum.",
+      "dependencies": "This correspondence uses the source existence statement and well-ordering of positive natural numbers. It does not require a numerical formula for the minima.",
+      "hypotheses": "The comparison applies to a candidate dimension at the larger order only when that dimension is positive and the matrices satisfy every required trace equation.",
+      "nonvacuity": "Definition Five establishes existence, and Theorem One and Proposition One provide normalized witnesses for positive orders. The scalar order-one witness is immediate.",
+      "quantifiers": "For every feasible positive dimension at the larger order, the smaller order must have a feasible positive dimension bounded by that candidate.",
+      "scope_and_credit": "The minimum is Definition Five of the original paper. The feasible-dimension comparison expresses that minimum without introducing a separate Lean definition for it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison is order one against order two and the order-zero state is outside the frozen quantifier. Adjacent comparisons characterize nondecrease on the positive integers.",
+      "clause": "monotonicity-at-adjacent-positive-orders",
+      "conclusion": "The smaller-order minimum must be at most the larger-order minimum. The non-strict inequality permits equal adjacent values.",
+      "definitions": "Each side refers to the minimum for the normalized W-state of its own order with the same periodic trace convention and freely chosen matrices.",
+      "dependencies": "The adjacent inequality appears immediately before Problem Six. Definition Five and the attained minima justify the correspondence to the universal feasible-dimension form.",
+      "hypotheses": "A positive dimension feasible at the larger order supplies the bound. The proof obligation asks for a positive feasible dimension at the smaller order.",
+      "nonvacuity": "Each successor has a feasible positive dimension by existence of the representation, so the antecedent supplies an actual obligation at every positive order.",
+      "quantifiers": "The order ranges over all positive natural numbers, and the larger order in each comparison is its immediate successor.",
+      "scope_and_credit": "Problem Six is an independent question of Klimov, Sengupta and Biamonte. Problem Four concerns an explicit formula and its final sentence separately asks about order six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3bd61502418e97a06f571f0abb45765272daf7f03ad643120016e8dc2a227090",
+  "repository": "lean4human/L4H-20261211-042834-4E64-MonotonicityOfTheWStateBondDimension",
+  "reviewer_operation": "site-review-XVdVNUJvMTuOFsehISCGk4z7GSkMNzhdssOwEtEuQdM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Six and the sentence immediately before it fix the adjacent-order inequality. Definitions Two through Five and Equations Five, Seven and Eight account for the site-independent complex matrices, periodic trace, word quantifier, normalized coefficients and least feasible positive dimension. The source establishes existence for every positive order, so taking minima in the Lean comparison recovers the original inequality in both directions.",
+  "source_digest": "4a48dbd84ee9dd2660924903769b57fc68d60f727ee9ccf1921b4dfa23b7f475",
+  "target_id": "proposition"
+}
